@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Waffle World 🧇</title>
+  <style>
+    :root {
+      --gold: #f4c430;
+      --syrup: #8b5a2b;
+      --cream: #fff6e5;
+      --dark: #2b1d0e;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--gold), #ffd966);
+      padding: 4rem 1rem;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    nav {
+      background: var(--syrup);
+      padding: 0.75rem 1rem;
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    section {
+      padding: 3rem 1.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    section h2 {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+      color: var(--syrup);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card h3 {
+      margin-top: 0;
+    }
+
+    .button {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--dark);
+      padding: 0.75rem 1.25rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 1rem;
+    }
+
+    .button:hover {
+      background: #ffd966;
+    }
+
+    footer {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+      padding: 2rem 1rem;
+      margin-top: 3rem;
+    }
+
+    footer p {
+      margin: 0.25rem 0;
+      font-size: 0.9rem;
+    }
+
+    .waffle-emoji {
+      font-size: 3rem;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+  
+    /* Waffle Clicker */
+    .waffle-clicker {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: white;
+      border-radius: 20px;
+      padding: 1rem 1.25rem;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+      overflow: hidden;
+    }
+
+    
+
+    .waffle-clicker .emoji {
+      font-size: 2.5rem;
+      transition: transform 0.1s ease;
+    }
+
+    .waffle-clicker:active .emoji {
+      transform: scale(1.2);
+    }
+
+    .waffle-clicker .count {
+      font-weight: 600;
+      margin-top: 0.25rem;
+      font-size: 0.9rem;
+    }
+  
+    /* Mini waffle animation (restored) */
+    @keyframes waffle-fly {
+      0% {
+        transform: translate(0, 0) scale(0.8) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--x), var(--y)) scale(0.4) rotate(180deg);
+        opacity: 0;
+      }
+    }
+
+    .mini-waffle {
+      position: absolute;
+      font-size: 1.2rem;
+      animation: waffle-fly 0.8s ease-out forwards;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Waffle World 🧇</h1>
+    <p>Your ultimate guide to crispy, fluffy, syrup‑covered happiness.</p>
+  </header>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#types">Types</a>
+    <a href="#toppings">Toppings</a>
+    <a href="#recipe">Recipe</a>
+  </nav>
+
+  <section id="about">
+    <h2>About Waffles</h2>
+    <p>
+      Waffles are a beloved breakfast (and dessert… and dinner) food known for
+      their iconic grid pattern and perfect balance of crispiness and fluff.
+      Whether you like them sweet or savoury, waffles are endlessly customisable.
+    </p>
+    <div class="waffle-emoji">🧇🧇🧇</div>
+  </section>
+
+  <section id="types">
+    <h2>Popular Waffle Types</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Belgian Waffles</h3>
+        <p>Thick, fluffy, and perfect for holding lots of syrup.</p>
+      </div>
+      <div class="card">
+        <h3>Classic Waffles</h3>
+        <p>Crispy on the outside, soft on the inside—an all‑time favourite.</p>
+      </div>
+      <div class="card">
+        <h3>Liege Waffles</h3>
+        <p>Dense, chewy, and packed with caramelised sugar pearls.</p>
+      </div>
+      <div class="card">
+        <h3>Savoury Waffles</h3>
+        <p>Cheese, herbs, and spices—great with fried chicken or eggs.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="toppings">
+    <h2>Top Waffle Toppings</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>🍁 Maple Syrup</h3>
+        <p>The classic choice. Simple, sweet, and unbeatable.</p>
+      </div>
+      <div class="card">
+        <h3>🍓 Fresh Fruit</h3>
+        <p>Strawberries, bananas, blueberries—fresh and colourful.</p>
+      </div>
+      <div class="card">
+        <h3>🍫 Chocolate</h3>
+        <p>Chocolate chips, Nutella, or sauce for maximum indulgence.</p>
+      </div>
+      <div class="card">
+        <h3>🍦 Ice Cream</h3>
+        <p>Because waffles don’t have a time limit.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="recipe">
+    <h2>Simple Waffle Recipe</h2>
+    <div class="card">
+      <h3>Ingredients</h3>
+      <ul>
+        <li>2 cups flour</li>
+        <li>2 tbsp sugar</li>
+        <li>2 tsp baking powder</li>
+        <li>2 eggs</li>
+        <li>1¾ cups milk</li>
+        <li>½ cup melted butter</li>
+      </ul>
+      <h3>Steps</h3>
+      <ol>
+        <li>Mix dry ingredients together.</li>
+        <li>Whisk eggs, milk, and butter.</li>
+        <li>Combine wet and dry ingredients.</li>
+        <li>Cook in a preheated waffle iron until golden.</li>
+      </ol>
+      <a class="button" href="#top">Make Waffles Now</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Waffle World</p>
+    <p>Made with 🧇 and good vibes</p>
+  </footer>
+
+  <div class="waffle-clicker" onclick="clickWaffle()">
+    <div class="emoji">🧇</div>
+    <div class="count">Clicks: <span id="waffleCount">0</span></div>
+  </div>
+
+  <script>
+    let waffleCount = 0;
+
+    function clickWaffle() {
+      waffleCount++;
+      document.getElementById('waffleCount').textContent = waffleCount;
+
+      const clicker = document.querySelector('.waffle-clicker');
+
+      
+
+      // Mini waffle particles
+      for (let i = 0; i < 4; i++) {
+        const mini = document.createElement('div');
+        mini.className = 'mini-waffle';
+        mini.textContent = '🧇';
+
+        const x = (Math.random() * 80 - 40) + 'px';
+        const y = (-Math.random() * 60 - 20) + 'px';
+        mini.style.setProperty('--x', x);
+        mini.style.setProperty('--y', y);
+        mini.style.left = '50%';
+        mini.style.bottom = '50%';
+
+        clicker.appendChild(mini);
+        setTimeout(() => mini.remove(), 800);
+      }
+    }
+  </script>
+
+</body>
+</html>
